@@ -1,0 +1,55 @@
+<module moduleId="my-new-part-v1">
+  <version>1</version>
+  <title>My New Part</title>
+  <label>MyNewPart</label>
+  <author>Your Name</author>
+  <date>2026-04-19</date>
+  <tags>
+    <tag>custom</tag>
+    <tag>example</tag>
+  </tags>
+
+  <views>
+    <breadboardView>
+      <layers image="breadboard.svg"/>
+    </breadboardView>
+    <schematicView>
+      <layers image="schematic.svg"/>
+    </schematicView>
+    <pcbView>
+      <layers image="pcb.svg"/>
+    </pcbView>
+  </views>
+
+  <connectors>
+    <connector id="connector0" name="PIN0" type="male">
+      <description>Pin 0</description>
+      <views>
+        <breadboardView>
+          <p svgId="connector0pin"/>
+        </breadboardView>
+        <schematicView>
+          <p svgId="connector0pin"/>
+        </schematicView>
+        <pcbView>
+          <p svgId="connector0pad"/>
+        </pcbView>
+      </views>
+    </connector>
+
+    <connector id="connector1" name="PIN1" type="male">
+      <description>Pin 1</description>
+      <views>
+        <breadboardView>
+          <p svgId="connector1pin"/>
+        </breadboardView>
+        <schematicView>
+          <p svgId="connector1pin"/>
+        </schematicView>
+        <pcbView>
+          <p svgId="connector1pad"/>
+        </pcbView>
+      </views>
+    </connector>
+  </connectors>
+</module>
