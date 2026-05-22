@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0.945 0.945" width="0.945in" height="0.945in">
+<g id="silkscreen">
+<!-- Board Outline 24x24mm -->
+<rect x="0.0" y="0.0" width="0.945" height="0.945" fill="none" stroke="#ffffff" stroke-width="0.01"/>
+<text x="0.472" y="0.15" fill="#ffffff" font-family="Droid Sans" font-size="0.06" text-anchor="middle">ATOM LITE</text>
+</g>
+
+<!-- THT Nested Rings (Strict 0.1in vertical, 0.7in horizontal pitch) -->
+<!-- Fritzing Copper Rings: Hole=0.038", Copper=0.058" (Stroke=0.02", r=0.029") -->
+<g id="copper1">
+    <g id="copper0">
+        <!-- Left Row (5 Pins) -->
+        <circle id="connector0pad" cx="0.1224" cy="0.4" r="0.029" fill="none" stroke="#F7BD13" stroke-width="0.02"/>
+        <circle id="connector1pad" cx="0.1224" cy="0.5" r="0.029" fill="none" stroke="#F7BD13" stroke-width="0.02"/>
+        <circle id="connector2pad" cx="0.1224" cy="0.6" r="0.029" fill="none" stroke="#F7BD13" stroke-width="0.02"/>
+        <circle id="connector3pad" cx="0.1224" cy="0.7" r="0.029" fill="none" stroke="#F7BD13" stroke-width="0.02"/>
+        <circle id="connector4pad" cx="0.1224" cy="0.8" r="0.029" fill="none" stroke="#F7BD13" stroke-width="0.02"/>
+
+        <!-- Right Row (4 Pins, Bottom Aligned) -->
+        <circle id="connector5pad" cx="0.8224" cy="0.5" r="0.029" fill="none" stroke="#F7BD13" stroke-width="0.02"/>
+        <circle id="connector6pad" cx="0.8224" cy="0.6" r="0.029" fill="none" stroke="#F7BD13" stroke-width="0.02"/>
+        <circle id="connector7pad" cx="0.8224" cy="0.7" r="0.029" fill="none" stroke="#F7BD13" stroke-width="0.02"/>
+        <!-- GND square pad indicator -->
+        <rect id="connector8pad" x="0.7934" y="0.771" width="0.058" height="0.058" fill="none" stroke="#F7BD13" stroke-width="0.02"/>
+    </g>
+</g>
+
+
+</svg>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1.2in" height="2.5in" viewBox="0 0 120 250" id="svg4">
+  <g id="silkscreen">
+    <rect x="5" y="5" width="110" height="240" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="60" y="20" fill="#ffffff" font-family="Arial" font-size="8" text-anchor="middle">ATOM TAIL 485</text>
+    
+    <text x="60" y="165" fill="#ffffff" font-family="Arial" font-size="6" text-anchor="middle">[ USB PORT EDGE ]</text>
+    <line x1="10" y1="175" x2="110" y2="175" stroke="#ffffff" stroke-dasharray="2,2" stroke-width="1"/>
+    
+    <rect x="20" y="200" width="80" height="40" fill="none" stroke="#ffffff" stroke-width="1"/>
+  </g>
+  <g id="copper1">
+    <g id="copper0">
+      <circle id="connector0pad" cx="25" cy="60" r="9" fill="none" stroke="#ffcc00" stroke-width="3"/>
+      <circle id="connector1pad" cx="25" cy="85" r="9" fill="none" stroke="#ffcc00" stroke-width="3"/>
+      <circle id="connector2pad" cx="25" cy="110" r="9" fill="none" stroke="#ffcc00" stroke-width="3"/>
+      <circle id="connector3pad" cx="25" cy="135" r="9" fill="none" stroke="#ffcc00" stroke-width="3"/>
+
+      <circle id="connector4pad" cx="85" cy="35" r="9" fill="none" stroke="#ffcc00" stroke-width="3"/>
+      <circle id="connector5pad" cx="85" cy="60" r="9" fill="none" stroke="#ffcc00" stroke-width="3"/>
+      <circle id="connector6pad" cx="85" cy="85" r="9" fill="none" stroke="#ffcc00" stroke-width="3"/>
+      <circle id="connector7pad" cx="85" cy="110" r="9" fill="none" stroke="#ffcc00" stroke-width="3"/>
+      <circle id="connector8pad" cx="85" cy="135" r="9" fill="none" stroke="#ffcc00" stroke-width="3"/>
+
+      <circle id="connector9pad" cx="35" cy="215" r="8" fill="none" stroke="#ffcc00" stroke-width="3"/>
+      <circle id="connector10pad" cx="50" cy="215" r="8" fill="none" stroke="#ffcc00" stroke-width="3"/>
+      <circle id="connector11pad" cx="65" cy="215" r="8" fill="none" stroke="#ffcc00" stroke-width="3"/>
+      <circle id="connector12pad" cx="80" cy="215" r="8" fill="none" stroke="#ffcc00" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

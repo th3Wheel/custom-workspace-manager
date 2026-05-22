@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<module moduleId="Tail_RS232_a7b2c9d4-e1f2-4a33-8b45-1029384756cd" fritzingVersion="0.9.3b" referenceFile="generic_ic.fzp">
+ <version>1</version>
+ <author>Thomas N. Wheeler</author>
+ <title>M5Stack Tail RS232</title>
+ <label>TAIL</label>
+ <date>2024-05-22</date>
+ <tags>
+  <tag>M5Stack</tag>
+  <tag>ATOM</tag>
+  <tag>RS232</tag>
+  <tag>Tail</tag>
+ </tags>
+ <properties>
+  <property name="family">M5Stack ATOM Tail</property>
+  <property name="variant">RS232</property>
+  <property name="package">THT</property>
+ </properties>
+ <description>TTL-to-RS232 level converter for M5Stack ATOM. Includes DC/DC regulator for 12V bus power.</description>
+ <views>
+    <iconView><layers image="breadboard/breadboard.svg"><layer layerId="icon"/></layers></iconView>
+    <breadboardView><layers image="breadboard/breadboard.svg"><layer layerId="breadboard"/></layers></breadboardView>
+    <schematicView><layers image="schematic/schematic.svg"><layer layerId="schematic"/></layers></schematicView>
+    <pcbView><layers image="pcb/pcb.svg"><layer layerId="copper0"/><layer layerId="copper1"/><layer layerId="silkscreen"/></layers></pcbView>
+ </views>
+ <connectors>
+  <!-- ATOM Pins -->
+  <connector id="connector0" type="male" name="G19/RXD">
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector0pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector0pin" terminalId="connector0terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector0pin"/><p layer="copper0" svgId="connector0pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector1" type="male" name="G22/TXD">
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector1pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector1pin" terminalId="connector1terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector1pin"/><p layer="copper0" svgId="connector1pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector4" type="male" name="5V">
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector4pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector4pin" terminalId="connector4terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector4pin"/><p layer="copper0" svgId="connector4pin"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector5" type="male" name="GND">
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector5pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector5pin" terminalId="connector5terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector5pin"/><p layer="copper0" svgId="connector5pin"/></pcbView>
+   </views>
+  </connector>
+  <!-- RS232 Pins -->
+  <connector id="connector9" type="pad" name="12V_IN">
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector9pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector9pin" terminalId="connector9terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector9pad"/><p layer="copper0" svgId="connector9pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector10" type="pad" name="GND">
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector10pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector10pin" terminalId="connector10terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector10pad"/><p layer="copper0" svgId="connector10pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector11" type="pad" name="TX_232">
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector11pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector11pin" terminalId="connector11terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector11pad"/><p layer="copper0" svgId="connector11pad"/></pcbView>
+   </views>
+  </connector>
+  <connector id="connector12" type="pad" name="RX_232">
+   <views>
+    <breadboardView><p layer="breadboard" svgId="connector12pin"/></breadboardView>
+    <schematicView><p layer="schematic" svgId="connector12pin" terminalId="connector12terminal"/></schematicView>
+    <pcbView><p layer="copper1" svgId="connector12pad"/><p layer="copper0" svgId="connector12pad"/></pcbView>
+   </views>
+  </connector>
+ </connectors>
+</module>

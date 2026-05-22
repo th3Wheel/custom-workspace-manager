@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Base Size: 24mm x 24mm (0.945in x 0.945in) -->
+
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0in" y="0in" viewBox="0 0 0.945 0.945" width="0.945in" height="0.945in">
+<g id="breadboard">
+<!-- Main Casing Body -->
+<rect x="0" y="0" width="0.945" height="0.945" rx="0.05" fill="#e8e8e8"/>
+<rect x="0.02" y="0.02" width="0.905" height="0.905" rx="0.03" fill="#303030"/>
+
+    <!-- Top Grove Port (Visual Only) -->
+    <rect x="0.27" y="0.0" width="0.4" height="0.12" fill="#d0d0d0" rx="0.02"/>
+    <rect x="0.32" y="0.02" width="0.05" height="0.08" fill="#555555"/>
+    <rect x="0.4" y="0.02" width="0.05" height="0.08" fill="#555555"/>
+    <rect x="0.48" y="0.02" width="0.05" height="0.08" fill="#555555"/>
+    <rect x="0.56" y="0.02" width="0.05" height="0.08" fill="#555555"/>
+
+    <!-- Bottom USB-C Port (Visual Only) -->
+    <rect x="0.372" y="0.895" width="0.2" height="0.05" fill="#888888" rx="0.02"/>
+    <rect x="0.422" y="0.9" width="0.1" height="0.02" fill="#111111"/>
+
+    <!-- Center RGB Button/LED area -->
+    <rect x="0.372" y="0.372" width="0.2" height="0.2" fill="#1e1e1e" rx="0.02"/>
+    <circle cx="0.472" cy="0.472" r="0.04" fill="#00ffaa"/>
+
+    <!-- Silkscreen Text -->
+    <text x="0.472" y="0.75" fill="#ffffff" font-family="Droid Sans" font-size="0.08" text-anchor="middle" font-weight="bold">ATOM</text>
+
+    <!-- Pin Silkscreen -->
+    <g fill="#aaaaaa" font-family="Droid Sans" font-size="0.04">
+        <!-- Left -->
+        <text x="0.25" y="0.415" text-anchor="end">G33</text>
+        <text x="0.25" y="0.515" text-anchor="end">G23</text>
+        <text x="0.25" y="0.615" text-anchor="end">G19</text>
+        <text x="0.25" y="0.715" text-anchor="end">G22</text>
+        <text x="0.25" y="0.815" text-anchor="end">3V3</text>
+        <!-- Right -->
+        <text x="0.69" y="0.515" text-anchor="start">G21</text>
+        <text x="0.69" y="0.615" text-anchor="start">G25</text>
+        <text x="0.69" y="0.715" text-anchor="start">5V</text>
+        <text x="0.69" y="0.815" text-anchor="start">GND</text>
+    </g>
+
+    <!-- Left Header Pins (X = 0.1224) -->
+    <rect id="connector0pin" x="0.0724" y="0.35" width="0.1" height="0.1" fill="#8c8c8c"/>
+    <rect id="connector1pin" x="0.0724" y="0.45" width="0.1" height="0.1" fill="#8c8c8c"/>
+    <rect id="connector2pin" x="0.0724" y="0.55" width="0.1" height="0.1" fill="#8c8c8c"/>
+    <rect id="connector3pin" x="0.0724" y="0.65" width="0.1" height="0.1" fill="#8c8c8c"/>
+    <rect id="connector4pin" x="0.0724" y="0.75" width="0.1" height="0.1" fill="#8c8c8c"/>
+
+    <!-- Right Header Pins (X = 0.8224, Aligned to Bottom) -->
+    <rect id="connector5pin" x="0.7724" y="0.45" width="0.1" height="0.1" fill="#8c8c8c"/>
+    <rect id="connector6pin" x="0.7724" y="0.55" width="0.1" height="0.1" fill="#8c8c8c"/>
+    <rect id="connector7pin" x="0.7724" y="0.65" width="0.1" height="0.1" fill="#8c8c8c"/>
+    <rect id="connector8pin" x="0.7724" y="0.75" width="0.1" height="0.1" fill="#8c8c8c"/>
+
+    <!-- Copper Inner Dots for Breadboard realism -->
+    <g fill="#dfa248">
+        <circle cx="0.1224" cy="0.4" r="0.025"/><circle cx="0.1224" cy="0.5" r="0.025"/><circle cx="0.1224" cy="0.6" r="0.025"/><circle cx="0.1224" cy="0.7" r="0.025"/><circle cx="0.1224" cy="0.8" r="0.025"/>
+        <circle cx="0.8224" cy="0.5" r="0.025"/><circle cx="0.8224" cy="0.6" r="0.025"/><circle cx="0.8224" cy="0.7" r="0.025"/><circle cx="0.8224" cy="0.8" r="0.025"/>
+    </g>
+</g>
+
+
+</svg>

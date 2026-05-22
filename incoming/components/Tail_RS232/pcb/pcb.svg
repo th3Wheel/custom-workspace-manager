@@ -1,0 +1,13 @@
+<svg viewBox="0 0 68 68" xmlns="http://www.w3.org/2000/svg">
+ <g id="silkscreen"><text x="34" y="34" font-family="OCR-A" font-size="4" fill="#ffffff" text-anchor="middle">TAIL RS232</text></g>
+ <g id="copper1"><g id="copper0">
+  <circle id="connector0pin" cx="10" cy="10" r="1.5" stroke="#ffcc00" stroke-width="0.5" fill="none" />
+  <circle id="connector1pin" cx="20" cy="10" r="1.5" stroke="#ffcc00" stroke-width="0.5" fill="none" />
+  <circle id="connector4pin" cx="30" cy="10" r="1.5" stroke="#ffcc00" stroke-width="0.5" fill="none" />
+  <circle id="connector5pin" cx="40" cy="10" r="1.5" stroke="#ffcc00" stroke-width="0.5" fill="none" />
+  <rect id="connector9pad" x="5" y="55" width="8" height="8" fill="#ffcc00" />
+  <rect id="connector10pad" x="20" y="55" width="8" height="8" fill="#ffcc00" />
+  <rect id="connector11pad" x="35" y="55" width="8" height="8" fill="#ffcc00" />
+  <rect id="connector12pad" x="50" y="55" width="8" height="8" fill="#ffcc00" />
+ </g></g>
+</svg>
