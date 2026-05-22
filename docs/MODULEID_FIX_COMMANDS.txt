@@ -1,0 +1,55 @@
+PowerShell commands used for this fix
+
+1) Prereq check
+$partsRoot = "C:\Users\tnwhe\OneDrive\Documents\Fritzing\parts"
+$target = "C:\Users\tnwhe\OneDrive\Documents\Fritzing\parts\user\M5StackIR_abae6d382bd447bc2d240960f13802e3_3.fzp"
+Test-Path $partsRoot
+Test-Path $target
+python --version
+
+2) Locate old moduleId string occurrences
+$root='C:\Users\tnwhe\OneDrive\Documents\Fritzing\parts'
+$needle='M5StackIR_abae6d382bd447bc2d240960f13802e3_3'
+Get-ChildItem -Path $root -Recurse -File | ForEach-Object {
+  try { if (Select-String -Path $_.FullName -Pattern $needle -SimpleMatch -Quiet) { $_.FullName } } catch {}
+}
+
+3) Deterministic fix in parts/user only (with backup + rename)
+$old='M5StackIR_abae6d382bd447bc2d240960f13802e3_3'
+$target='C:\Users\tnwhe\OneDrive\Documents\Fritzing\parts\user\M5StackIR_abae6d382bd447bc2d240960f13802e3_3.fzp'
+$bytes=[System.Text.Encoding]::UTF8.GetBytes($old)
+$md5=[System.Security.Cryptography.MD5]::Create().ComputeHash($bytes)
+$hex=($md5 | ForEach-Object { $_.ToString('x2') }) -join ''
+$short=$hex.Substring(0,8)
+$new="m5stack_ir_${short}_v1"
+Copy-Item $target ($target + '.bak') -Force
+$xml=Get-Content -Raw $target
+$updated=[regex]::Replace($xml,'moduleId\s*=\s*"'+[regex]::Escape($old)+'"','moduleId="'+$new+'"')
+Set-Content -Path $target -Value $updated -Encoding UTF8
+Rename-Item -Path $target -NewName ($new + '.fzp') -Force
+
+4) Validate updated part
+python scripts/validate_fzp.py "C:\Users\tnwhe\OneDrive\Documents\Fritzing\parts\user\m5stack_ir_e1c9c7d3_v1.fzp"
+
+5) Post-fix scan (optional)
+python -c "import os,re,xml.etree.ElementTree as ET,collections; root=r'C:\\Users\\tnwhe\\OneDrive\\Documents\\Fritzing\\parts'; old='M5StackIR_abae6d382bd447bc2d240960f13802e3_3'; pat=re.compile(r'<moduleId>\\s*([^<]+)\\s*</moduleId>',re.I); m=collections.defaultdict(list); cnt=0; old_occ=0
+for dp,_,fs in os.walk(root):
+  for f in fs:
+    p=os.path.join(dp,f)
+    if not os.path.isfile(p):
+      continue
+    t=open(p,'r',encoding='utf-8',errors='ignore').read()
+    if old in t: old_occ += 1
+    if f.lower().endswith('.fzp'):
+      cnt += 1; mid=None
+      try:
+        r=ET.fromstring(t); mid=r.get('moduleId')
+      except Exception:
+        pass
+      if not mid:
+        mm=pat.search(t); mid=mm.group(1).strip() if mm else None
+      if mid: m[mid].append(p)
+print('FILES_SCANNED',cnt)
+print('OLD_STRING_OCCURRENCES',old_occ)
+print('OLD_MODULEID_MATCHES',len(m.get(old,[])))
+[print('OLD_MODULEID_PATH',p) for p in m.get(old,[])]"
