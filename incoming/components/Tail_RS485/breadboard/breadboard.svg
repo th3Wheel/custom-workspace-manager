@@ -1,0 +1,20 @@
+<svg viewBox="0 0 68 68" xmlns="http://www.w3.org/2000/svg">
+ <g id="breadboard">
+  <!-- Enclosure -->
+  <rect x="0" y="0" width="68" height="68" rx="5" fill="#333333" />
+  <rect x="2" y="2" width="64" height="64" rx="4" fill="#444444" />
+  <!-- Terminal Block (Green) -->
+  <rect x="5" y="50" width="58" height="15" fill="#00aa00" />
+  <text x="34" y="20" font-family="Droid Sans" font-size="6" fill="#ffffff" text-anchor="middle">TAIL485</text>
+  <!-- Connector Pins (Simplified visualization) -->
+  <rect id="connector9pin" x="10" y="52" width="8" height="8" fill="#cccccc" />
+  <rect id="connector10pin" x="25" y="52" width="8" height="8" fill="#cccccc" />
+  <rect id="connector11pin" x="40" y="52" width="8" height="8" fill="#cccccc" />
+  <rect id="connector12pin" x="55" y="52" width="8" height="8" fill="#cccccc" />
+  <!-- Internal ATOM Pins (Hidden/Bottom) -->
+  <circle id="connector0pin" cx="15" cy="5" r="1" opacity="0"/>
+  <circle id="connector1pin" cx="25" cy="5" r="1" opacity="0"/>
+  <circle id="connector4pin" cx="35" cy="5" r="1" opacity="0"/>
+  <circle id="connector5pin" cx="45" cy="5" r="1" opacity="0"/>
+ </g>
+</svg>

@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="0.944882in" height="0.944882in" viewBox="0 0 24 24" version="1.1">
+ <g id="breadboard" opacity="0.65">
+  <!-- Case Body -->
+  <rect x="0" y="0" width="24" height="24" rx="2" fill="#333333"/>
+  <rect x="1" y="1" width="22" height="22" rx="1.5" fill="#444444"/>
+  
+  <!-- USB-C Port (Bottom) -->
+  <rect x="7.5" y="21" width="9" height="3" fill="#666666"/>
+  <text x="12" y="23" fill="white" font-family="Droid Sans" font-size="1.5" text-anchor="middle">USB-C</text>
+
+  <!-- Grove Port (Top) -->
+  <rect x="7" y="0" width="10" height="4" fill="#666666"/>
+  <text x="12" y="2.5" fill="white" font-family="Droid Sans" font-size="1.5" text-anchor="middle">GROVE</text>
+
+  <!-- Main Button Area -->
+  <circle cx="12" cy="12" r="5" fill="#555555" stroke="#777777" stroke-width="0.2"/>
+  <text x="12" y="13" fill="#AAAAAA" font-family="Droid Sans" font-size="2" text-anchor="middle">ATOM</text>
+
+  <!-- Header Pins (Bottom) - 9 pins at 2.54mm pitch -->
+  <!-- Relative positions to 0.1in grid -->
+  <g id="header_pins">
+    <rect id="connector0pin" x="1.92" y="18.5" width="1.6" height="1.6" fill="#8C8C8C"/>
+    <circle id="connector0terminal" cx="2.72" cy="19.3" r="0.1" opacity="0"/>
+    
+    <rect id="connector1pin" x="4.46" y="18.5" width="1.6" height="1.6" fill="#8C8C8C"/>
+    <circle id="connector1terminal" cx="5.26" cy="19.3" r="0.1" opacity="0"/>
+
+    <rect id="connector2pin" x="7.00" y="18.5" width="1.6" height="1.6" fill="#8C8C8C"/>
+    <circle id="connector2terminal" cx="7.80" cy="19.3" r="0.1" opacity="0"/>
+
+    <rect id="connector3pin" x="9.54" y="18.5" width="1.6" height="1.6" fill="#8C8C8C"/>
+    <circle id="connector3terminal" cx="10.34" cy="19.3" r="0.1" opacity="0"/>
+
+    <rect id="connector4pin" x="12.08" y="18.5" width="1.6" height="1.6" fill="#8C8C8C"/>
+    <circle id="connector4terminal" cx="12.88" cy="19.3" r="0.1" opacity="0"/>
+
+    <rect id="connector5pin" x="14.62" y="18.5" width="1.6" height="1.6" fill="#8C8C8C"/>
+    <circle id="connector5terminal" cx="15.42" cy="19.3" r="0.1" opacity="0"/>
+
+    <rect id="connector6pin" x="17.16" y="18.5" width="1.6" height="1.6" fill="#8C8C8C"/>
+    <circle id="connector6terminal" cx="17.96" cy="19.3" r="0.1" opacity="0"/>
+
+    <rect id="connector7pin" x="19.70" y="18.5" width="1.6" height="1.6" fill="#8C8C8C"/>
+    <circle id="connector7terminal" cx="20.50" cy="19.3" r="0.1" opacity="0"/>
+
+    <rect id="connector8pin" x="22.24" y="18.5" width="1.6" height="1.6" fill="#8C8C8C"/>
+    <circle id="connector8terminal" cx="23.04" cy="19.3" r="0.1" opacity="0"/>
+  </g>
+
+  <!-- Grove Connection Points (Top) -->
+  <g id="grove_pins">
+    <rect id="connector9pin" x="8.5" y="1" width="1" height="1" fill="#FFCC00"/>
+    <circle id="connector9terminal" cx="9" cy="1.5" r="0.1" opacity="0"/>
+    
+    <rect id="connector10pin" x="10.5" y="1" width="1" height="1" fill="#FFCC00"/>
+    <circle id="connector10terminal" cx="11" cy="1.5" r="0.1" opacity="0"/>
+
+    <rect id="connector11pin" x="12.5" y="1" width="1" height="1" fill="#FFCC00"/>
+    <circle id="connector11terminal" cx="13" cy="1.5" r="0.1" opacity="0"/>
+
+    <rect id="connector12pin" x="14.5" y="1" width="1" height="1" fill="#FFCC00"/>
+    <circle id="connector12terminal" cx="15" cy="1.5" r="0.1" opacity="0"/>
+  </g>
+ </g>
+</svg>

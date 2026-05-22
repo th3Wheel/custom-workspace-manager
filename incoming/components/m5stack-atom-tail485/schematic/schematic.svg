@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3.5in" height="3.0in" viewBox="0 0 350 300" id="svg3">
+  <g id="schematic">
+    <rect x="70" y="20" width="210" height="260" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="175" y="45" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">ATOM + TAIL RS485</text>
+    
+    <line id="connector9pin" x1="20" y1="80" x2="70" y2="80" stroke="#000000" stroke-width="1.5"/>
+    <rect id="connector9terminal" x="20" y="78" width="2" height="4" opacity="0"/>
+    <text x="75" y="85" font-family="Arial" font-size="11" text-anchor="start">9-24V IN</text>
+    
+    <line id="connector10pin" x1="20" y1="120" x2="70" y2="120" stroke="#000000" stroke-width="1.5"/>
+    <rect id="connector10terminal" x="20" y="118" width="2" height="4" opacity="0"/>
+    <text x="75" y="125" font-family="Arial" font-size="11" text-anchor="start">GND BUS</text>
+
+    <line id="connector11pin" x1="20" y1="180" x2="70" y2="180" stroke="#000000" stroke-width="1.5"/>
+    <rect id="connector11terminal" x="20" y="178" width="2" height="4" opacity="0"/>
+    <text x="75" y="185" font-family="Arial" font-size="11" text-anchor="start">485 A (+)</text>
+
+    <line id="connector12pin" x1="20" y1="220" x2="70" y2="220" stroke="#000000" stroke-width="1.5"/>
+    <rect id="connector12terminal" x="20" y="218" width="2" height="4" opacity="0"/>
+    <text x="75" y="225" font-family="Arial" font-size="11" text-anchor="start">485 B (-)</text>
+
+    <line id="connector0pin" x1="280" y1="70" x2="330" y2="70" stroke="#000000" stroke-width="1.5"/>
+    <rect id="connector0terminal" x="328" y="68" width="2" height="4" opacity="0"/>
+    <text x="275" y="75" font-family="Arial" font-size="11" text-anchor="end">G22 (SCL)</text>
+
+    <line id="connector1pin" x1="280" y1="95" x2="330" y2="95" stroke="#000000" stroke-width="1.5"/>
+    <rect id="connector1terminal" x="328" y="93" width="2" height="4" opacity="0"/>
+    <text x="275" y="100" font-family="Arial" font-size="11" text-anchor="end">G19 (MISO)</text>
+
+    <line id="connector2pin" x1="280" y1="120" x2="330" y2="120" stroke="#000000" stroke-width="1.5"/>
+    <rect id="connector2terminal" x="328" y="118" width="2" height="4" opacity="0"/>
+    <text x="275" y="125" font-family="Arial" font-size="11" text-anchor="end">G21 (DIR)</text>
+
+    <line id="connector3pin" x1="280" y1="145" x2="330" y2="145" stroke="#000000" stroke-width="1.5"/>
+    <rect id="connector3terminal" x="328" y="143" width="2" height="4" opacity="0"/>
+    <text x="275" y="150" font-family="Arial" font-size="11" text-anchor="end">G25 (DAC)</text>
+
+    <line id="connector4pin" x1="280" y1="170" x2="330" y2="170" stroke="#000000" stroke-width="1.5"/>
+    <rect id="connector4terminal" x="328" y="168" width="2" height="4" opacity="0"/>
+    <text x="275" y="175" font-family="Arial" font-size="11" text-anchor="end">G23 (MOSI)</text>
+
+    <line id="connector5pin" x1="280" y1="195" x2="330" y2="195" stroke="#000000" stroke-width="1.5"/>
+    <rect id="connector5terminal" x="328" y="193" width="2" height="4" opacity="0"/>
+    <text x="275" y="200" font-family="Arial" font-size="11" text-anchor="end">G33 (ADC)</text>
+
+    <line id="connector6pin" x1="280" y1="220" x2="330" y2="220" stroke="#000000" stroke-width="1.5"/>
+    <rect id="connector6terminal" x="328" y="218" width="2" height="4" opacity="0"/>
+    <text x="275" y="225" font-family="Arial" font-size="11" font-weight="bold" fill="#e74c3c" text-anchor="end">5V OUT</text>
+
+    <line id="connector7pin" x1="280" y1="245" x2="330" y2="245" stroke="#000000" stroke-width="1.5"/>
+    <rect id="connector7terminal" x="328" y="243" width="2" height="4" opacity="0"/>
+    <text x="275" y="250" font-family="Arial" font-size="11" text-anchor="end">GND OUT</text>
+
+    <line id="connector8pin" x1="280" y1="265" x2="330" y2="265" stroke="#000000" stroke-width="1.5"/>
+    <rect id="connector8terminal" x="328" y="263" width="2" height="4" opacity="0"/>
+    <text x="275" y="270" font-family="Arial" font-size="11" text-anchor="end">3V3 OUT</text>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1in" height="1in" viewBox="0 0 100 100" id="svg5">
+  <g id="icon">
+    <rect x="5" y="5" width="90" height="90" rx="10" fill="#2c3e50" stroke="#1a252f" stroke-width="2"/>
+    <rect x="25" y="15" width="50" height="50" rx="5" fill="#e74c3c"/>
+    <text x="50" y="45" fill="#ffffff" font-family="Arial" font-size="10" font-weight="bold" text-anchor="middle">485</text>
+    <rect x="20" y="75" width="60" height="15" fill="#27ae60"/>
+  </g>
+</svg>
