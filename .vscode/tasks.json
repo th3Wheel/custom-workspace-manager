@@ -1,0 +1,224 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Fritzing: Scaffold New Part (dry-run)",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "scripts/scaffold_fritzing_part.py",
+        "--template-dir",
+        "templates/my_new_part",
+        "--output-dir",
+        "${input:scaffoldOutputDir}",
+        "--module-id",
+        "${input:scaffoldModuleId}",
+        "--title",
+        "${input:scaffoldTitle}",
+        "--label",
+        "${input:scaffoldLabel}",
+        "--author",
+        "${input:scaffoldAuthor}",
+        "--dry-run"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Fritzing: Scaffold New Part (apply)",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "scripts/scaffold_fritzing_part.py",
+        "--template-dir",
+        "templates/my_new_part",
+        "--output-dir",
+        "${input:scaffoldOutputDir}",
+        "--module-id",
+        "${input:scaffoldModuleId}",
+        "--title",
+        "${input:scaffoldTitle}",
+        "--label",
+        "${input:scaffoldLabel}",
+        "--author",
+        "${input:scaffoldAuthor}"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Fritzing: Validate Single FZP",
+      "type": "shell",
+      "command": "python",
+      "args": ["scripts/validate_fzp.py", "${input:validateFzpPath}"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Fritzing: moduleId Fix (dry-run)",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "scripts/fix_and_validate_fritzing.py",
+        "--parts-root",
+        "${input:partsRoot}",
+        "--target",
+        "${input:targetFzpName}",
+        "--dry-run"
+      ],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Fritzing: moduleId Fix (apply)",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "scripts/fix_and_validate_fritzing.py",
+        "--parts-root",
+        "${input:partsRoot}",
+        "--target",
+        "${input:targetFzpName}"
+      ],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Fritzing: moduleId Post-Scan",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "-c",
+        "import os,re,xml.etree.ElementTree as ET,collections; root=r'${input:partsRoot}'; old='${input:oldModuleId}'; pat=re.compile(r'<moduleId>\\s*([^<]+)\\s*</moduleId>',re.I); m=collections.defaultdict(list); cnt=0; old_occ=0\nfor dp,_,fs in os.walk(root):\n  for f in fs:\n    p=os.path.join(dp,f)\n    if not os.path.isfile(p):\n      continue\n    t=open(p,'r',encoding='utf-8',errors='ignore').read()\n    if old in t: old_occ += 1\n    if f.lower().endswith('.fzp'):\n      cnt += 1; mid=None\n      try:\n        r=ET.fromstring(t); mid=r.get('moduleId')\n      except Exception:\n        pass\n      if not mid:\n        mm=pat.search(t); mid=mm.group(1).strip() if mm else None\n      if mid: m[mid].append(p)\nprint('FILES_SCANNED',cnt)\nprint('OLD_STRING_OCCURRENCES',old_occ)\nprint('OLD_MODULEID_MATCHES',len(m.get(old,[])))\n[print('OLD_MODULEID_PATH',p) for p in m.get(old,[])]"
+      ],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Fritzing: Verify Incoming Components",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "scripts/verify_and_bundle_components.py",
+        "--incoming-dir",
+        "${input:incomingComponentsDir}"
+      ],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Fritzing: Bundle Incoming Components (dry-run)",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "scripts/verify_and_bundle_components.py",
+        "--incoming-dir",
+        "${input:incomingComponentsDir}",
+        "--output-dir",
+        "${input:bundleOutputDir}",
+        "--bundle",
+        "--dry-run"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Fritzing: Bundle Incoming Components (apply)",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "scripts/verify_and_bundle_components.py",
+        "--incoming-dir",
+        "${input:incomingComponentsDir}",
+        "--output-dir",
+        "${input:bundleOutputDir}",
+        "--bundle"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Fritzing: Automate Incoming (fix+verify+bundle)",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "scripts/automate_incoming_parts.py",
+        "--incoming-dir",
+        "${input:incomingComponentsDir}",
+        "--fix-duplicate-moduleids",
+        "--bundle",
+        "--output-dir",
+        "${input:bundleOutputDir}"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "partsRoot",
+      "type": "promptString",
+      "description": "Fritzing parts root path",
+      "default": "C:/Users/tnwhe/OneDrive/Documents/Fritzing/parts"
+    },
+    {
+      "id": "targetFzpName",
+      "type": "promptString",
+      "description": "Target .fzp file name under parts/user",
+      "default": "M5StackIR_abae6d382bd447bc2d240960f13802e3_3.fzp"
+    },
+    {
+      "id": "oldModuleId",
+      "type": "promptString",
+      "description": "Old moduleId to search during post-scan",
+      "default": "M5StackIR_abae6d382bd447bc2d240960f13802e3_3"
+    },
+    {
+      "id": "validateFzpPath",
+      "type": "promptString",
+      "description": "Absolute path to .fzp file to validate"
+    },
+    {
+      "id": "scaffoldOutputDir",
+      "type": "promptString",
+      "description": "Output directory for new part scaffold",
+      "default": "parts/new_part"
+    },
+    {
+      "id": "scaffoldModuleId",
+      "type": "promptString",
+      "description": "New moduleId",
+      "default": "my-new-part-v1"
+    },
+    {
+      "id": "scaffoldTitle",
+      "type": "promptString",
+      "description": "Part title",
+      "default": "My New Part"
+    },
+    {
+      "id": "scaffoldLabel",
+      "type": "promptString",
+      "description": "Part label",
+      "default": "MyNewPart"
+    },
+    {
+      "id": "scaffoldAuthor",
+      "type": "promptString",
+      "description": "Part author",
+      "default": "Your Name"
+    },
+    {
+      "id": "incomingComponentsDir",
+      "type": "promptString",
+      "description": "Folder containing incoming component subfolders",
+      "default": "incoming/components"
+    },
+    {
+      "id": "bundleOutputDir",
+      "type": "promptString",
+      "description": "Output folder for generated .fzpz bundles",
+      "default": "dist/bundles"
+    }
+  ]
+}
