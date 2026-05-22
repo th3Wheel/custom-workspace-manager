@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="0.9.3b" moduleId="m5stack_tail_rs485_t002" referenceFile="m5stack_tail_rs485.fzp">
+  <version>1.0</version>
+  <title>M5Stack Tail RS485</title>
+  <description>Tail RS485 is a TTL-RS485 converter designed for ATOM. Includes an HT3.96-4P terminal and converts 9-24V to 5V internally.</description>
+  <author>Part Maker Assistant</author>
+  <date>2026-04-19</date>
+  <url>https://docs.m5stack.com/en/atom/tail485</url>
+  <tags>
+    <tag>M5Stack</tag>
+    <tag>ATOM</tag>
+    <tag>RS485</tag>
+    <tag>Tail</tag>
+    <tag>Converter</tag>
+  </tags>
+  <properties>
+    <property name="family">M5Stack ATOM</property>
+    <property name="variant">Tail RS485</property>
+    <property name="part number">T002</property>
+    <property name="layer"></property>
+  </properties>
+  <views>
+    <iconView>
+      <layers image="breadboard/breadboard_m5stack_tail_rs485.svg">
+        <layer layerId="icon"/>
+      </layers>
+    </iconView>
+    <breadboardView>
+      <layers image="breadboard/breadboard_m5stack_tail_rs485.svg">
+        <layer layerId="breadboard"/>
+      </layers>
+    </breadboardView>
+    <schematicView>
+      <layers image="schematic/schematic_m5stack_tail_rs485.svg">
+        <layer layerId="schematic"/>
+      </layers>
+    </schematicView>
+    <pcbView>
+      <layers image="pcb/pcb_m5stack_tail_rs485.svg">
+        <layer layerId="copper0"/>
+        <layer layerId="copper1"/>
+        <layer layerId="silkscreen"/>
+      </layers>
+    </pcbView>
+  </views>
+  <connectors>
+    <connector id="connector0" type="male" name="9-24V IN">
+      <description>Power Input (9-24V DC)</description>
+      <views>
+        <breadboardView><p layer="breadboard" svgId="connector0pin"/></breadboardView>
+        <schematicView><p layer="schematic" svgId="connector0pin" terminalId="connector0terminal"/></schematicView>
+        <pcbView><p layer="copper0" svgId="connector0pin"/><p layer="copper1" svgId="connector0pin"/></pcbView>
+      </views>
+    </connector>
+    <connector id="connector1" type="male" name="GND">
+      <description>Ground</description>
+      <views>
+        <breadboardView><p layer="breadboard" svgId="connector1pin"/></breadboardView>
+        <schematicView><p layer="schematic" svgId="connector1pin" terminalId="connector1terminal"/></schematicView>
+        <pcbView><p layer="copper0" svgId="connector1pin"/><p layer="copper1" svgId="connector1pin"/></pcbView>
+      </views>
+    </connector>
+    <connector id="connector2" type="male" name="A">
+      <description>RS485 Data A (+)</description>
+      <views>
+        <breadboardView><p layer="breadboard" svgId="connector2pin"/></breadboardView>
+        <schematicView><p layer="schematic" svgId="connector2pin" terminalId="connector2terminal"/></schematicView>
+        <pcbView><p layer="copper0" svgId="connector2pin"/><p layer="copper1" svgId="connector2pin"/></pcbView>
+      </views>
+    </connector>
+    <connector id="connector3" type="male" name="B">
+      <description>RS485 Data B (-)</description>
+      <views>
+        <breadboardView><p layer="breadboard" svgId="connector3pin"/></breadboardView>
+        <schematicView><p layer="schematic" svgId="connector3pin" terminalId="connector3terminal"/></schematicView>
+        <pcbView><p layer="copper0" svgId="connector3pin"/><p layer="copper1" svgId="connector3pin"/></pcbView>
+      </views>
+    </connector>
+  </connectors>
+</module>
