@@ -1,0 +1,37 @@
+CHANGELOG for moduleId fix
+
+Date:
+2026-04-19
+
+Parts root scanned:
+C:\Users\tnwhe\OneDrive\Documents\Fritzing\parts
+
+Files scanned:
+37 .fzp files
+
+Duplicate occurrences found (before fix):
+- C:\Users\tnwhe\OneDrive\Documents\Fritzing\parts\user\M5StackIR_abae6d382bd447bc2d240960f13802e3_3.fzp (module attribute moduleId="M5StackIR_abae6d382bd447bc2d240960f13802e3_3")
+- C:\Users\tnwhe\OneDrive\Documents\Fritzing\parts\contrib\M5StackIR_abae6d382bd447bc2d240960f13802e3_3.fzp (module attribute moduleId="M5StackIR_abae6d382bd447bc2d240960f13802e3_3")
+
+Original moduleId:
+M5StackIR_abae6d382bd447bc2d240960f13802e3_3
+
+New moduleId:
+m5stack_ir_e1c9c7d3_v1
+
+Files changed:
+- C:\Users\tnwhe\OneDrive\Documents\Fritzing\parts\user\M5StackIR_abae6d382bd447bc2d240960f13802e3_3.fzp
+  - Action: backup created at C:\Users\tnwhe\OneDrive\Documents\Fritzing\parts\user\M5StackIR_abae6d382bd447bc2d240960f13802e3_3.fzp.bak
+  - Action: changed module attribute from moduleId="M5StackIR_abae6d382bd447bc2d240960f13802e3_3" to moduleId="m5stack_ir_e1c9c7d3_v1"
+  - Action: renamed file to C:\Users\tnwhe\OneDrive\Documents\Fritzing\parts\user\m5stack_ir_e1c9c7d3_v1.fzp
+
+Validation result:
+- C:\Users\tnwhe\OneDrive\Documents\Fritzing\parts\user\m5stack_ir_e1c9c7d3_v1.fzp: PASS (XML well formed, filename matches moduleId, referenced SVG files found under parts\svg\user)
+
+Post-fix status:
+- Remaining old moduleId declarations in .fzp files: 1
+- Remaining path: C:\Users\tnwhe\OneDrive\Documents\Fritzing\parts\contrib\M5StackIR_abae6d382bd447bc2d240960f13802e3_3.fzp
+
+Notes:
+- Core/contrib files were scanned but not modified by design.
+- Backups are saved with .bak suffix next to edited files.
