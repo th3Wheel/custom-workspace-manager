@@ -40,7 +40,7 @@ def parse_args() -> argparse.Namespace:
         "--bundle", action="store_true", help="Create .fzpz bundles after verification"
     )
     parser.add_argument(
-        "--fix-duplicate-moduleids",
+        "--fix-duplicate-module-ids",
         action="store_true",
         help="Deterministically rotate duplicate moduleIds detected within the incoming set",
     )
@@ -51,7 +51,8 @@ def parse_args() -> argparse.Namespace:
 
 
 def short_hash(value: str) -> str:
-    return hashlib.md5(value.encode("utf-8")).hexdigest()[:8]
+    # Deterministic short ID only; not a security boundary.
+    return hashlib.md5(value.encode("utf-8"), usedforsecurity=False).hexdigest()[:8]
 
 
 def find_component_dirs(incoming_dir: Path) -> list[Path]:
@@ -116,28 +117,48 @@ def normalize_fzp_image_paths(component_dir: Path, fzp_path: Path, dry_run: bool
     changed = False
 
     for flat_name, target_rel in VIEW_IMAGE_TARGETS.items():
-        before = f'image="{flat_name}"'
-        after = f'image="{target_rel}"'
-
-        if before in text:
-            text = text.replace(before, after)
-            changed = True
-
-        src = component_dir / flat_name
-        dst = component_dir / target_rel
-
-        if src.exists():
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            if not dst.exists() and not dry_run:
-                shutil.move(str(src), str(dst))
-            elif not dst.exists() and dry_run:
-                changed = True
+        text, view_changed = normalize_view_image_path(
+            component_dir,
+            text,
+            flat_name,
+            target_rel,
+            dry_run,
+        )
+        changed = changed or view_changed
 
     if changed:
         ensure_backup(fzp_path, ".layout.bak", dry_run)
         write_file_text(fzp_path, text, dry_run)
 
     return changed
+
+
+def normalize_view_image_path(
+    component_dir: Path,
+    text: str,
+    flat_name: str,
+    target_rel: str,
+    dry_run: bool,
+) -> tuple[str, bool]:
+    before = f'image="{flat_name}"'
+    after = f'image="{target_rel}"'
+
+    changed = False
+    if before in text:
+        text = text.replace(before, after)
+        changed = True
+
+    src = component_dir / flat_name
+    dst = component_dir / target_rel
+
+    if src.exists():
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if not dst.exists() and not dry_run:
+            shutil.move(str(src), str(dst))
+        elif not dst.exists() and dry_run:
+            changed = True
+
+    return text, changed
 
 
 def next_unique_module_id(old_module_id: str, used_ids: set[str]) -> str:
@@ -168,11 +189,7 @@ def rename_fzp_for_module_id(fzp_path: Path, new_module_id: str, dry_run: bool) 
 def fix_duplicate_module_ids(
     component_fzps: list[Path], dry_run: bool
 ) -> list[tuple[Path, str, str, Path]]:
-    module_map: dict[str, list[Path]] = defaultdict(list)
-    for fzp in component_fzps:
-        module_id = extract_module_id(fzp)
-        if module_id:
-            module_map[module_id].append(fzp)
+    module_map = build_module_map(component_fzps)
 
     used_ids = set(module_map.keys())
     changes: list[tuple[Path, str, str, Path]] = []
@@ -182,20 +199,45 @@ def fix_duplicate_module_ids(
             continue
 
         for duplicate_path in paths[1:]:
-            new_module_id = next_unique_module_id(module_id, used_ids)
-            used_ids.add(new_module_id)
-
-            text = read_file_text(duplicate_path)
-            updated_text, changed = update_module_id_in_text(text, module_id, new_module_id)
-            if not changed:
-                continue
-
-            ensure_backup(duplicate_path, ".moduleid.bak", dry_run)
-            write_file_text(duplicate_path, updated_text, dry_run)
-            renamed_path = rename_fzp_for_module_id(duplicate_path, new_module_id, dry_run)
-            changes.append((duplicate_path, module_id, new_module_id, renamed_path))
+            change = fix_duplicate_module_id(
+                duplicate_path,
+                module_id,
+                used_ids,
+                dry_run,
+            )
+            if change is not None:
+                changes.append(change)
 
     return changes
+
+
+def build_module_map(component_fzps: list[Path]) -> dict[str, list[Path]]:
+    module_map: dict[str, list[Path]] = defaultdict(list)
+    for fzp in component_fzps:
+        module_id = extract_module_id(fzp)
+        if module_id:
+            module_map[module_id].append(fzp)
+    return module_map
+
+
+def fix_duplicate_module_id(
+    duplicate_path: Path,
+    module_id: str,
+    used_ids: set[str],
+    dry_run: bool,
+) -> tuple[Path, str, str, Path] | None:
+    new_module_id = next_unique_module_id(module_id, used_ids)
+    used_ids.add(new_module_id)
+
+    text = read_file_text(duplicate_path)
+    updated_text, changed = update_module_id_in_text(text, module_id, new_module_id)
+    if not changed:
+        return None
+
+    ensure_backup(duplicate_path, ".module_id.bak", dry_run)
+    write_file_text(duplicate_path, updated_text, dry_run)
+    renamed_path = rename_fzp_for_module_id(duplicate_path, new_module_id, dry_run)
+    return duplicate_path, module_id, new_module_id, renamed_path
 
 
 def run_verify_and_bundle(incoming_dir: Path, output_dir: Path, bundle: bool) -> int:
@@ -212,23 +254,7 @@ def run_verify_and_bundle(incoming_dir: Path, output_dir: Path, bundle: bool) ->
     return result.returncode
 
 
-def main() -> int:
-    args = parse_args()
-
-    incoming_dir = Path(args.incoming_dir).resolve()
-    output_dir = Path(args.output_dir).resolve()
-
-    print(f"Incoming dir: {incoming_dir}")
-    print(f"Output dir:   {output_dir}")
-    print(f"Bundle:       {args.bundle}")
-    print(f"Dry-run:      {args.dry_run}")
-    print(f"Fix dup IDs:  {args.fix_duplicate_moduleids}")
-
-    component_dirs = find_component_dirs(incoming_dir)
-    if not component_dirs:
-        print("No component folders found.")
-        return 0
-
+def scan_components(component_dirs: list[Path], dry_run: bool) -> tuple[list[Path], int, int]:
     scanned_fzps: list[Path] = []
     normalized_count = 0
     skipped = 0
@@ -239,27 +265,78 @@ def main() -> int:
             skipped += 1
             print(f"SKIP: {component_dir.name} (expected exactly one root .fzp)")
             continue
+
         scanned_fzps.append(fzp)
 
-        if normalize_fzp_image_paths(component_dir, fzp, args.dry_run):
+        if normalize_fzp_image_paths(component_dir, fzp, dry_run):
             normalized_count += 1
             print(f"NORMALIZED: {component_dir.name}")
 
-    duplicate_changes: list[tuple[Path, str, str, Path]] = []
-    if args.fix_duplicate_moduleids:
-        duplicate_changes = fix_duplicate_module_ids(scanned_fzps, args.dry_run)
-        if duplicate_changes:
-            for old_path, old_mid, new_mid, new_path in duplicate_changes:
-                print(f"MODULEID FIX: {old_path.name} :: {old_mid} -> {new_mid}")
-                if old_path != new_path:
-                    print(f"RENAMED: {old_path.name} -> {new_path.name}")
+    return scanned_fzps, normalized_count, skipped
 
+
+def maybe_fix_duplicate_module_ids(
+    scanned_fzps: list[Path], should_fix_duplicate_module_ids: bool, dry_run: bool
+) -> list[tuple[Path, str, str, Path]]:
+    if not should_fix_duplicate_module_ids:
+        return []
+    return fix_duplicate_module_ids(scanned_fzps, dry_run)
+
+
+def print_automation_summary(
+    component_dirs: list[Path],
+    scanned_fzps: list[Path],
+    skipped: int,
+    normalized_count: int,
+    duplicate_changes: list[tuple[Path, str, str, Path]],
+) -> None:
     print("\nAutomation Summary")
     print(f"Components discovered: {len(component_dirs)}")
     print(f"Components scanned:    {len(scanned_fzps)}")
     print(f"Components skipped:    {skipped}")
     print(f"Layout normalized:     {normalized_count}")
     print(f"Duplicate IDs fixed:   {len(duplicate_changes)}")
+
+
+def print_duplicate_module_id_changes(duplicate_changes: list[tuple[Path, str, str, Path]]) -> None:
+    if duplicate_changes:
+        for old_path, old_mid, new_mid, new_path in duplicate_changes:
+            print(f"MODULE ID FIX: {old_path.name} :: {old_mid} -> {new_mid}")
+            if old_path != new_path:
+                print(f"RENAMED: {old_path.name} -> {new_path.name}")
+
+
+def main() -> int:
+    args = parse_args()
+
+    incoming_dir = Path(args.incoming_dir).resolve()
+    output_dir = Path(args.output_dir).resolve()
+
+    print(f"Incoming dir: {incoming_dir}")
+    print(f"Output dir:   {output_dir}")
+    print(f"Bundle:       {args.bundle}")
+    print(f"Dry-run:      {args.dry_run}")
+    print(f"Fix dup IDs:  {args.fix_duplicate_module_ids}")
+
+    component_dirs = find_component_dirs(incoming_dir)
+    if not component_dirs:
+        print("No component folders found.")
+        return 0
+
+    scanned_fzps, normalized_count, skipped = scan_components(component_dirs, args.dry_run)
+    duplicate_changes = maybe_fix_duplicate_module_ids(
+        scanned_fzps,
+        args.fix_duplicate_module_ids,
+        args.dry_run,
+    )
+    print_duplicate_module_id_changes(duplicate_changes)
+    print_automation_summary(
+        component_dirs,
+        scanned_fzps,
+        skipped,
+        normalized_count,
+        duplicate_changes,
+    )
 
     if args.dry_run:
         print("Dry-run mode: verification/bundling step skipped.")

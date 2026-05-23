@@ -20,7 +20,7 @@ except (ET.ParseError, OSError) as e:
 root: ET.Element = tree.getroot()
 mid: str = (root.get("moduleId") or "").strip()
 if not mid:
-    elem_mid: ET.Element | None = root.find('.//moduleId')
+    elem_mid: ET.Element | None = root.find(".//moduleId")
     mid = elem_mid.text.strip() if (elem_mid is not None and elem_mid.text) else ""
 if not mid:
     print("Missing moduleId (attribute or element)")

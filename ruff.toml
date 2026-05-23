@@ -1,4 +1,4 @@
-target-version = "py310"
+target-version = "py314"
 line-length = 100
 
 [lint]
@@ -7,3 +7,4 @@ select = ["E", "F", "I"]
 [format]
 quote-style = "double"
 indent-style = "space"
+
