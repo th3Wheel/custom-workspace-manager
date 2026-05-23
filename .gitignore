@@ -9,3 +9,6 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Node.js dependencies
+node_modules/
