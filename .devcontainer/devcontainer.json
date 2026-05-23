@@ -1,0 +1,32 @@
+{
+  "name": "custom-workspace-manager",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "updateContentCommand": "npm install",
+  "postCreateCommand": "uv sync --extra dev && npm install",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
+        "python.terminal.activateEnvironment": false
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "esbenp.prettier-vscode"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "README.md",
+        "docs/WORKFLOW.md"
+      ]
+    }
+  },
+  "remoteEnv": {
+    "UV_PROJECT_ENVIRONMENT": "${containerWorkspaceFolder}/.venv"
+  },
+  "remoteUser": "root"
+}
