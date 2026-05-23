@@ -32,7 +32,7 @@ def find_fzp_files(root):
                 yield os.path.join(dirpath, f)
 
 
-def read_moduleid(path) -> str | Any | None:
+def read_module_id(path) -> str | Any | None:
     txt: str = open(path, "r", encoding="utf-8").read()
     try:
         root: ET.Element = ET.fromstring(txt)
@@ -46,7 +46,7 @@ def read_moduleid(path) -> str | Any | None:
     return m.group(1).strip() if m else None
 
 
-def replace_moduleid_in_file(path, old, new, backup=True) -> bool:
+def replace_module_id_in_file(path, old, new, backup=True) -> bool:
     txt: str = open(path, "r", encoding="utf-8").read()
     if old not in txt:
         return False
@@ -106,7 +106,7 @@ def main() -> None:
             break
     if not target_path:
         for p in find_fzp_files(parts_root):
-            mid: str | Any | None = read_moduleid(p)
+            mid: str | Any | None = read_module_id(p)
             if mid == os.path.splitext(target_name)[0]:
                 target_path = p
                 break
@@ -115,7 +115,7 @@ def main() -> None:
         sys.exit(1)
 
     print("Target found:", target_path)
-    current_mid: str | Any | None = read_moduleid(target_path)
+    current_mid: str | Any | None = read_module_id(target_path)
     if not current_mid:
         print("No moduleId found in target. Exiting.")
         sys.exit(1)
@@ -125,7 +125,7 @@ def main() -> None:
 
     duplicates = []
     for p in find_fzp_files(parts_root):
-        mid: str | Any | None = read_moduleid(p)
+        mid: str | Any | None = read_module_id(p)
         if mid == current_mid:
             duplicates.append(p)
     print(f"Found {len(duplicates)} files with the old moduleId:")
@@ -136,7 +136,7 @@ def main() -> None:
         print("Dry run complete. No changes made.")
         return
 
-    replace_moduleid_in_file(target_path, current_mid, new_mid, backup=True)
+    replace_module_id_in_file(target_path, current_mid, new_mid, backup=True)
     dirpath = os.path.dirname(target_path)
     old_stem: str = os.path.splitext(os.path.basename(target_path))[0]
     if old_stem.startswith("part."):
@@ -148,7 +148,7 @@ def main() -> None:
     print("Replaced moduleId and renamed file to", new_path)
 
     for p in find_fzp_files(parts_root):
-        replace_moduleid_in_file(p, current_mid, new_mid, backup=True)
+        replace_module_id_in_file(p, current_mid, new_mid, backup=True)
 
     ok, msg = validate_fzp(new_path)
     print("Validation result:", ok, msg)

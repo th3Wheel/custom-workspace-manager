@@ -1,4 +1,4 @@
-# fix_fritzing_moduleid.ps1
+# fix_fritzing_module_id.ps1
 param(
   [string]$PartsRoot = "$env:USERPROFILE\OneDrive\Documents\Fritzing\parts",
   [string]$TargetFileName = "M5StackIR_abae6d382bd447bc2d240960f13802e3_3.fzp",
