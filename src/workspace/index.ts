@@ -1,11 +1,8 @@
-import * as fs from "fs";
-import * as path from "path";
-import { Workspace, WorkspaceDatabase } from "../types";
+import * as fs from 'fs';
+import * as path from 'path';
+import { Workspace, WorkspaceDatabase } from '../types';
 
-export const DEFAULT_DB_PATH = path.resolve(
-  process.cwd(),
-  "fritzing-custom-parts.json",
-);
+export const DEFAULT_DB_PATH = path.resolve(process.cwd(), 'fritzing-custom-parts.json');
 
 export const createEmptyDatabase = (): WorkspaceDatabase => ({
   version: 1,
@@ -18,7 +15,7 @@ export const readDatabase = (filePath = DEFAULT_DB_PATH): WorkspaceDatabase => {
     return createEmptyDatabase();
   }
 
-  const raw = fs.readFileSync(filePath, "utf8").trim();
+  const raw = fs.readFileSync(filePath, 'utf8').trim();
   if (!raw) {
     return createEmptyDatabase();
   }
@@ -31,10 +28,7 @@ export const readDatabase = (filePath = DEFAULT_DB_PATH): WorkspaceDatabase => {
   };
 };
 
-export const writeDatabase = (
-  database: WorkspaceDatabase,
-  filePath = DEFAULT_DB_PATH,
-): void => {
+export const writeDatabase = (database: WorkspaceDatabase, filePath = DEFAULT_DB_PATH): void => {
   fs.writeFileSync(filePath, JSON.stringify(database, null, 2));
 };
 
@@ -43,9 +37,7 @@ export class WorkspaceManager {
 
   createWorkspace(name: string, description?: string): Workspace {
     const database = readDatabase(this.filePath);
-    const existing = database.workspaces.find(
-      (workspace) => workspace.name === name,
-    );
+    const existing = database.workspaces.find((workspace) => workspace.name === name);
     if (existing) {
       return existing;
     }
@@ -71,12 +63,8 @@ export class WorkspaceManager {
       return false;
     }
 
-    database.workspaces = database.workspaces.filter(
-      (item) => item.id !== workspace.id,
-    );
-    database.parts = database.parts.filter(
-      (part) => part.workspaceId !== workspace.id,
-    );
+    database.workspaces = database.workspaces.filter((item) => item.id !== workspace.id);
+    database.parts = database.parts.filter((part) => part.workspaceId !== workspace.id);
     writeDatabase(database, this.filePath);
     return true;
   }
@@ -86,9 +74,7 @@ export class WorkspaceManager {
   }
 
   findWorkspaceByName(name: string): Workspace | undefined {
-    return readDatabase(this.filePath).workspaces.find(
-      (workspace) => workspace.name === name,
-    );
+    return readDatabase(this.filePath).workspaces.find((workspace) => workspace.name === name);
   }
 }
 

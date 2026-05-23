@@ -1,5 +1,5 @@
-import { AddPartChangeInput, AddPartInput, Part, PartChange } from "../types";
-import { DEFAULT_DB_PATH, readDatabase, writeDatabase } from "../workspace";
+import { AddPartChangeInput, AddPartInput, Part, PartChange } from '../types';
+import { DEFAULT_DB_PATH, readDatabase, writeDatabase } from '../workspace';
 
 const id = (prefix: string): string =>
   `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
@@ -9,9 +9,7 @@ export class PartsManager {
 
   addPart(input: AddPartInput): Part {
     const database = readDatabase(this.filePath);
-    const workspace = database.workspaces.find(
-      (item) => item.name === input.workspaceName,
-    );
+    const workspace = database.workspaces.find((item) => item.name === input.workspaceName);
     if (!workspace) {
       throw new Error(`Workspace '${input.workspaceName}' not found.`);
     }
@@ -21,14 +19,12 @@ export class PartsManager {
     );
 
     if (existing) {
-      throw new Error(
-        `Part '${input.name}' already exists in workspace '${input.workspaceName}'.`,
-      );
+      throw new Error(`Part '${input.name}' already exists in workspace '${input.workspaceName}'.`);
     }
 
     const now = new Date().toISOString();
     const part: Part = {
-      id: id("part"),
+      id: id('part'),
       workspaceId: workspace.id,
       name: input.name,
       description: input.description,
@@ -48,26 +44,21 @@ export class PartsManager {
 
   recordChange(input: AddPartChangeInput): PartChange {
     const database = readDatabase(this.filePath);
-    const workspace = database.workspaces.find(
-      (item) => item.name === input.workspaceName,
-    );
+    const workspace = database.workspaces.find((item) => item.name === input.workspaceName);
     if (!workspace) {
       throw new Error(`Workspace '${input.workspaceName}' not found.`);
     }
 
     const part = database.parts.find(
-      (item) =>
-        item.workspaceId === workspace.id && item.name === input.partName,
+      (item) => item.workspaceId === workspace.id && item.name === input.partName,
     );
 
     if (!part) {
-      throw new Error(
-        `Part '${input.partName}' not found in workspace '${input.workspaceName}'.`,
-      );
+      throw new Error(`Part '${input.partName}' not found in workspace '${input.workspaceName}'.`);
     }
 
     const change: PartChange = {
-      id: id("chg"),
+      id: id('chg'),
       kind: input.kind,
       summary: input.summary,
       files: input.files ?? [],
@@ -87,9 +78,7 @@ export class PartsManager {
       return database.parts;
     }
 
-    const workspace = database.workspaces.find(
-      (item) => item.name === workspaceName,
-    );
+    const workspace = database.workspaces.find((item) => item.name === workspaceName);
     if (!workspace) {
       return [];
     }
@@ -99,9 +88,7 @@ export class PartsManager {
 
   listPartChanges(workspaceName: string, partName: string): PartChange[] {
     const database = readDatabase(this.filePath);
-    const workspace = database.workspaces.find(
-      (item) => item.name === workspaceName,
-    );
+    const workspace = database.workspaces.find((item) => item.name === workspaceName);
     if (!workspace) {
       return [];
     }

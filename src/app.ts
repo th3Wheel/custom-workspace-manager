@@ -1,6 +1,6 @@
-import { PartsManager } from "./parts";
-import { ChangeKind } from "./types";
-import { WorkspaceManager } from "./workspace";
+import { PartsManager } from './parts';
+import { ChangeKind } from './types';
+import { WorkspaceManager } from './workspace';
 
 const workspaceManager = new WorkspaceManager();
 const partsManager = new PartsManager();
@@ -31,14 +31,14 @@ Examples:
 
 const asChangeKind = (value: string): ChangeKind => {
   const kinds = [
-    "part-editor",
-    "graphics",
-    "specifications",
-    "connectors",
-    "quality-check",
-    "generic-part",
-    "converter",
-    "metadata",
+    'part-editor',
+    'graphics',
+    'specifications',
+    'connectors',
+    'quality-check',
+    'generic-part',
+    'converter',
+    'metadata',
   ] as const;
 
   if (!kinds.includes(value as ChangeKind)) {
@@ -49,7 +49,7 @@ const asChangeKind = (value: string): ChangeKind => {
 };
 
 const print = (value: unknown): void => {
-  if (typeof value === "string") {
+  if (typeof value === 'string') {
     console.log(value);
     return;
   }
@@ -59,96 +59,84 @@ const print = (value: unknown): void => {
 const run = (): void => {
   const [, , command, ...args] = process.argv;
 
-  if (
-    !command ||
-    command === "help" ||
-    command === "--help" ||
-    command === "-h"
-  ) {
+  if (!command || command === 'help' || command === '--help' || command === '-h') {
     print(HELP.trim());
     return;
   }
 
   switch (command) {
-    case "workspace:create": {
+    case 'workspace:create': {
       const [name, ...descriptionParts] = args;
       if (!name) {
-        throw new Error("Missing workspace name.");
+        throw new Error('Missing workspace name.');
       }
       const workspace = workspaceManager.createWorkspace(
         name,
-        descriptionParts.join(" ") || undefined,
+        descriptionParts.join(' ') || undefined,
       );
-      print({ message: "Workspace ready.", workspace });
+      print({ message: 'Workspace ready.', workspace });
       return;
     }
 
-    case "workspace:list": {
+    case 'workspace:list': {
       print(workspaceManager.listWorkspaces());
       return;
     }
 
-    case "workspace:delete": {
+    case 'workspace:delete': {
       const [name] = args;
       if (!name) {
-        throw new Error("Missing workspace name.");
+        throw new Error('Missing workspace name.');
       }
       const deleted = workspaceManager.deleteWorkspace(name);
       print({
-        message: deleted ? "Workspace deleted." : "Workspace not found.",
+        message: deleted ? 'Workspace deleted.' : 'Workspace not found.',
         deleted,
       });
       return;
     }
 
-    case "part:add": {
+    case 'part:add': {
       const [workspaceName, partName, fzpPath] = args;
       if (!workspaceName || !partName) {
-        throw new Error("Usage: part:add <workspace> <partName> [fzpPath]");
+        throw new Error('Usage: part:add <workspace> <partName> [fzpPath]');
       }
       const part = partsManager.addPart({
         workspaceName,
         name: partName,
         fzpPath,
       });
-      print({ message: "Part added.", part });
+      print({ message: 'Part added.', part });
       return;
     }
 
-    case "part:list": {
+    case 'part:list': {
       const [workspaceName] = args;
       print(partsManager.listParts(workspaceName));
       return;
     }
 
-    case "change:add": {
+    case 'change:add': {
       const [workspaceName, partName, kindRaw, ...summaryParts] = args;
-      if (
-        !workspaceName ||
-        !partName ||
-        !kindRaw ||
-        summaryParts.length === 0
-      ) {
-        throw new Error(
-          "Usage: change:add <workspace> <partName> <kind> <summary>",
-        );
+      if (!workspaceName || !partName || !kindRaw || summaryParts.length === 0) {
+        throw new Error('Usage: change:add <workspace> <partName> <kind> <summary>');
       }
 
       const change = partsManager.recordChange({
         workspaceName,
         partName,
         kind: asChangeKind(kindRaw),
-        summary: summaryParts.join(" "),
+        summary: summaryParts.join(' '),
       });
 
-      print({ message: "Change recorded.", change });
+      print({ message: 'Change recorded.', change });
       return;
     }
 
-    case "change:list": {
+    case 'change:list': {
       const [workspaceName, partName] = args;
       if (!workspaceName || !partName) {
-        throw new Error("Usage: change:list <workspace> <partName>");
+        throw new Error('Usage: change:list <workspace> <partName>');
       }
       print(partsManager.listPartChanges(workspaceName, partName));
       return;
@@ -162,7 +150,7 @@ const run = (): void => {
 try {
   run();
 } catch (error) {
-  const message = error instanceof Error ? error.message : "Unknown error";
+  const message = error instanceof Error ? error.message : 'Unknown error';
   console.error(`Error: ${message}`);
   process.exitCode = 1;
 }

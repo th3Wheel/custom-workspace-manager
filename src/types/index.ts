@@ -1,12 +1,12 @@
 export type ChangeKind =
-  | "part-editor"
-  | "graphics"
-  | "specifications"
-  | "connectors"
-  | "quality-check"
-  | "generic-part"
-  | "converter"
-  | "metadata";
+  | 'part-editor'
+  | 'graphics'
+  | 'specifications'
+  | 'connectors'
+  | 'quality-check'
+  | 'generic-part'
+  | 'converter'
+  | 'metadata';
 
 export interface Workspace {
   id: string;
