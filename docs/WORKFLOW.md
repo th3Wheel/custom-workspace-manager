@@ -118,3 +118,11 @@ Include:
   - Datasheet
   - Dimensions
   - Test results
+
+## Repo Sync Rule
+
+- Keep `scripts/`, `.vscode/tasks.json`, and the repo instructions in sync.
+- When a new executable script is added, add or update the matching VS Code task in the same change
+  unless there is a documented reason not to.
+- When a script CLI changes, update the matching task and any usage examples in this document and
+  the README at the same time.

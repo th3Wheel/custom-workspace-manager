@@ -1,11 +1,11 @@
 # Paste Clipboard to Files: Quick Instructions
 
-Marketplace:
-<https://marketplace.visualstudio.com/items?itemName=RonPark.paste-clipboard-to-files>
+Marketplace: <https://marketplace.visualstudio.com/items?itemName=RonPark.paste-clipboard-to-files>
 
 ## What It Does
 
-`Paste Clipboard to Files` creates one or more files from clipboard text that includes file path headers.
+`Paste Clipboard to Files` creates one or more files from clipboard text that includes file path
+headers.
 
 ## Install
 
@@ -56,7 +56,7 @@ You can also paste markdown-style blocks:
 
 ```javascript
 function hello() {
-  console.log("Hello");
+  console.log('Hello');
 }
 ```
 ````

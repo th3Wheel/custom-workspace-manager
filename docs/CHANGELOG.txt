@@ -1,4 +1,4 @@
-CHANGELOG for moduleId fix
+CHANGELOG for Module ID fix
 
 Date:
 2026-04-19

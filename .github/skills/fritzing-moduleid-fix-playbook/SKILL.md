@@ -1,6 +1,7 @@
 # Fritzing moduleId Fix Playbook
 
-Use this skill to safely repair invalid or problematic Fritzing moduleId values and validate that the part remains usable after renaming.
+Use this skill to safely repair invalid or problematic Fritzing moduleId values and validate that
+the part remains usable after renaming.
 
 ## When to use
 
@@ -59,11 +60,13 @@ Use this skill when:
 
 1. Dry-run first (preferred)
 
-- python scripts/fix_and_validate_fritzing.py --parts-root "<parts_root>" --target "<target_file_name>.fzp" --dry-run
+- python scripts/fix_and_validate_fritzing.py --parts-root "<parts_root>" --target
+  "<target_file_name>.fzp" --dry-run
 
 2. Apply changes
 
-- python scripts/fix_and_validate_fritzing.py --parts-root "<parts_root>" --target "<target_file_name>.fzp"
+- python scripts/fix_and_validate_fritzing.py --parts-root "<parts_root>" --target
+  "<target_file_name>.fzp"
 
 3. Verify one file explicitly
 
@@ -71,7 +74,7 @@ Use this skill when:
 
 ## PowerShell deterministic fix reference
 
-Use docs/MODULEID_FIX_COMMANDS.txt as the canonical PowerShell reference for:
+Use docs/MODULE_ID_FIX_COMMANDS.txt as the canonical PowerShell reference for:
 
 - Prereq checks
 - Targeted replacement and rename
@@ -99,7 +102,8 @@ When using this skill, return:
 
 Prompt example:
 
-- Fix the moduleId mismatch for this user part, keep the fix deterministic, and verify there are no stale references.
+- Fix the moduleId mismatch for this user part, keep the fix deterministic, and verify there are no
+  stale references.
 
 Expected response shape:
 

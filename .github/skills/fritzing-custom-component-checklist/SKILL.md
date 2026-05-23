@@ -72,7 +72,8 @@ Copy this template into your issue, PR, or release note and mark each line.
 
 ## Pass criteria
 
-A part is release-ready when all checklist items are complete, or any exceptions are explicitly documented with impact and mitigation.
+A part is release-ready when all checklist items are complete, or any exceptions are explicitly
+documented with impact and mitigation.
 
 ## Suggested response format
 

@@ -107,7 +107,8 @@ When using this skill, return:
 
 Prompt example:
 
-- Create a new RS485 tail variant by cloning the closest existing part and implement it without using the scaffold step.
+- Create a new RS485 tail variant by cloning the closest existing part and implement it without
+  using the scaffold step.
 
 Expected response shape:
 
