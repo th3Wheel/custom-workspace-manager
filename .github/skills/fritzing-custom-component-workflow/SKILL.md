@@ -1,6 +1,7 @@
 # Fritzing Custom Component Workflow
 
-Use this skill to create or integrate a custom Fritzing part end-to-end with fewer connector and SVG errors.
+Use this skill to create or integrate a custom Fritzing part end-to-end with fewer connector and SVG
+errors.
 
 ## When to use
 
@@ -69,6 +70,14 @@ Collect these before editing:
 - Schematic pin geometry not following normal conventions.
 - Metadata and filename drift after moduleId changes.
 
+## Repo sync rule
+
+- Keep executable scripts, VS Code tasks, and documentation in sync.
+- If you add a new script under `scripts/`, add or update the matching task in `.vscode/tasks.json`
+  in the same change unless there is a documented reason not to.
+- If you change a script interface, update the task arguments and any repo instructions that show
+  the command.
+
 ## Recommended output format
 
 When using this skill, return:
@@ -91,7 +100,8 @@ When using this skill, return:
 
 Prompt example:
 
-- Create a custom Fritzing part for a 3-pin water level sensor module and include connector mapping for breadboard, schematic, and pcb views.
+- Create a custom Fritzing part for a 3-pin water level sensor module and include connector mapping
+  for breadboard, schematic, and pcb views.
 
 Expected response shape:
 

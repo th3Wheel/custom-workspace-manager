@@ -15,8 +15,10 @@ Use this protocol when an assistant is helping produce or edit part assets.
 
 - The assistant MUST provide 3 to 6 implementation options when proposing a new design or fix.
 - At least 1 option MUST be unconventional.
-- The assistant MUST verify dimensions, pin maps, holes, and tolerances directly against source references.
-- If any information is ambiguous, blocked, missing, or contradictory, the assistant MUST stop and request clarification.
+- The assistant MUST verify dimensions, pin maps, holes, and tolerances directly against source
+  references.
+- If any information is ambiguous, blocked, missing, or contradictory, the assistant MUST stop and
+  request clarification.
 - The assistant MUST provide a step-by-step plan before writing XML or SVG.
 - The assistant MUST wait for explicit user approval before generating full asset content.
 
@@ -24,9 +26,12 @@ Use this protocol when an assistant is helping produce or edit part assets.
 
 - Pre-output check is REQUIRED: moduleId MUST match [part_type]\_[GUID].
 - Pre-output check is REQUIRED: required files MUST be named correctly and mapped correctly.
-- Reported issues MUST be fixed via iterative patching; only failing XML/SVG nodes may be modified unless a full rebuild is approved.
-- If a troubleshooting sequence repeats 3 times, the 4th attempt MUST be blocked and replaced with a new strategy.
-- For high pin-count or large graphics, output MUST be generated in sequential chunks to prevent truncation.
+- Reported issues MUST be fixed via iterative patching; only failing XML/SVG nodes may be modified
+  unless a full rebuild is approved.
+- If a troubleshooting sequence repeats 3 times, the 4th attempt MUST be blocked and replaced with a
+  new strategy.
+- For high pin-count or large graphics, output MUST be generated in sequential chunks to prevent
+  truncation.
 
 ### Standard file set and naming
 
@@ -64,7 +69,8 @@ No alternate output format is allowed for full-file generation.
 - Electrical characteristics (digital/analog, I2C/SPI/UART)
 - Confirm connector count and naming
 
-Gate 1 (required): Do not proceed to Step 2 until all reference items are available and internally consistent.
+Gate 1 (required): Do not proceed to Step 2 until all reference items are available and internally
+consistent.
 
 ## 2. Select a Base Template
 
@@ -109,7 +115,8 @@ Each view requires its own SVG:
   - connectorXterminal (optional but recommended)
 - Accurate physical layout and silkscreen
 
-Mandatory mapping rule: Every connector defined in part.fzp MUST map to a valid breadboard connector ID.
+Mandatory mapping rule: Every connector defined in part.fzp MUST map to a valid breadboard connector
+ID.
 
 ### Schematic View Requirements
 
@@ -118,7 +125,8 @@ Mandatory mapping rule: Every connector defined in part.fzp MUST map to a valid 
 - Unitless font sizes (for example font-size="12")
 - Connector IDs match .fzp
 
-Mandatory mapping rule: Every connector defined in part.fzp MUST map to a valid schematic connector ID.
+Mandatory mapping rule: Every connector defined in part.fzp MUST map to a valid schematic connector
+ID.
 
 ### PCB View Requirements
 
@@ -139,7 +147,8 @@ For through-hole pads, use nested copper groups:
 </g>
 ```
 
-Gate 4 (required): Do not proceed to Step 5 until all three views satisfy wrapper and connector mapping rules.
+Gate 4 (required): Do not proceed to Step 5 until all three views satisfy wrapper and connector
+mapping rules.
 
 ## 5. Create the .fzp Definition
 

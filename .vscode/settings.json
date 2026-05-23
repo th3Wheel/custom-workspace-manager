@@ -1,6 +1,6 @@
 {
   "ruff.exclude": ["C:/Python314/**", "**/Python314/**"],
-  "cSpell.words": ["datasheet", "Fritzing", "svgs"],
+  "cSpell.words": ["datasheet", "Fritzing", "multiview", "svgs"],
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.formatOnSave": true,
@@ -19,5 +19,9 @@
       "envManager": "ms-python.python:venv",
       "packageManager": "ms-python.python:pip"
     }
-  ]
+  ],
+  "sonarlint.connectedMode.project": {
+    "connectionId": "th3wheel",
+    "projectKey": "th3Wheel_custom-workspace-manager"
+  }
 }
