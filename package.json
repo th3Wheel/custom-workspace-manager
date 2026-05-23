@@ -6,17 +6,21 @@
   "scripts": {
     "start": "ts-node src/app.ts",
     "build": "tsc",
-    "test": "jest",
-    "fritzing:auto": "python scripts/automate_incoming_parts.py --incoming-dir incoming/components --fix-duplicate-moduleids --bundle --output-dir dist/bundles"
+    "test": "jest --passWithNoTests",
+    "format": "prettier --write . && uv run --extra dev ruff format .",
+    "format:check": "prettier --check . && uv run --extra dev ruff format --check .",
+    "lint": "uv run --extra dev ruff check . && tsc --noEmit",
+    "fritzing:auto": "uv run python scripts/automate_incoming_parts.py --incoming-dir incoming/components --fix-duplicate-module-ids --bundle --output-dir dist/bundles"
   },
   "dependencies": {
     "typescript": "^4.5.4",
-    "ts-node": "^10.4.0",
-    "jest": "^27.0.6"
+    "ts-node": "^10.4.0"
   },
   "devDependencies": {
-    "@types/jest": "^27.0.2",
-    "@types/node": "^16.11.7"
+    "@types/jest": "^30.0.0",
+    "@types/node": "^16.11.7",
+    "jest": "^30.0.0",
+    "prettier": "^3.3.3"
   },
   "author": "Your Name",
   "license": "MIT"

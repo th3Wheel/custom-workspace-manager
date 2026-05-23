@@ -4,8 +4,10 @@
     {
       "label": "Fritzing: Scaffold New Part (dry-run)",
       "type": "shell",
-      "command": "python",
+      "command": "uv",
       "args": [
+        "run",
+        "python",
         "scripts/scaffold_fritzing_part.py",
         "--template-dir",
         "templates/my_new_part",
@@ -27,8 +29,10 @@
     {
       "label": "Fritzing: Scaffold New Part (apply)",
       "type": "shell",
-      "command": "python",
+      "command": "uv",
       "args": [
+        "run",
+        "python",
         "scripts/scaffold_fritzing_part.py",
         "--template-dir",
         "templates/my_new_part",
@@ -47,18 +51,28 @@
       "problemMatcher": []
     },
     {
+      "label": "Fritzing: Fetch M5 Hardware",
+      "type": "shell",
+      "command": "uv",
+      "args": ["run", "python", "scripts/fetch_m5.py", "--output-dir", "${input:m5HardwareOutputDir}"],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
       "label": "Fritzing: Validate Single FZP",
       "type": "shell",
-      "command": "python",
-      "args": ["scripts/validate_fzp.py", "${input:validateFzpPath}"],
+      "command": "uv",
+      "args": ["run", "python", "scripts/validate_fzp.py", "${input:validateFzpPath}"],
       "group": "test",
       "problemMatcher": []
     },
     {
-      "label": "Fritzing: moduleId Fix (dry-run)",
+      "label": "Fritzing: Module ID Fix (dry-run)",
       "type": "shell",
-      "command": "python",
+      "command": "uv",
       "args": [
+        "run",
+        "python",
         "scripts/fix_and_validate_fritzing.py",
         "--parts-root",
         "${input:partsRoot}",
@@ -70,10 +84,12 @@
       "problemMatcher": []
     },
     {
-      "label": "Fritzing: moduleId Fix (apply)",
+      "label": "Fritzing: Module ID Fix (apply)",
       "type": "shell",
-      "command": "python",
+      "command": "uv",
       "args": [
+        "run",
+        "python",
         "scripts/fix_and_validate_fritzing.py",
         "--parts-root",
         "${input:partsRoot}",
@@ -84,10 +100,29 @@
       "problemMatcher": []
     },
     {
-      "label": "Fritzing: moduleId Post-Scan",
+      "label": "Fritzing: Module ID Fix (PowerShell)",
       "type": "shell",
-      "command": "python",
+      "command": "powershell",
       "args": [
+        "-File",
+        "scripts/fix_fritzing_module_id.ps1",
+        "-PartsRoot",
+        "${input:partsRoot}",
+        "-TargetFileName",
+        "${input:targetFzpName}",
+        "-OldModuleId",
+        "${input:oldModuleId}"
+      ],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Fritzing: Module ID Post-Scan",
+      "type": "shell",
+      "command": "uv",
+      "args": [
+        "run",
+        "python",
         "-c",
         "import os,re,xml.etree.ElementTree as ET,collections; root=r'${input:partsRoot}'; old='${input:oldModuleId}'; pat=re.compile(r'<moduleId>\\s*([^<]+)\\s*</moduleId>',re.I); m=collections.defaultdict(list); cnt=0; old_occ=0\nfor dp,_,fs in os.walk(root):\n  for f in fs:\n    p=os.path.join(dp,f)\n    if not os.path.isfile(p):\n      continue\n    t=open(p,'r',encoding='utf-8',errors='ignore').read()\n    if old in t: old_occ += 1\n    if f.lower().endswith('.fzp'):\n      cnt += 1; mid=None\n      try:\n        r=ET.fromstring(t); mid=r.get('moduleId')\n      except Exception:\n        pass\n      if not mid:\n        mm=pat.search(t); mid=mm.group(1).strip() if mm else None\n      if mid: m[mid].append(p)\nprint('FILES_SCANNED',cnt)\nprint('OLD_STRING_OCCURRENCES',old_occ)\nprint('OLD_MODULEID_MATCHES',len(m.get(old,[])))\n[print('OLD_MODULEID_PATH',p) for p in m.get(old,[])]"
       ],
@@ -97,8 +132,10 @@
     {
       "label": "Fritzing: Verify Incoming Components",
       "type": "shell",
-      "command": "python",
+      "command": "uv",
       "args": [
+        "run",
+        "python",
         "scripts/verify_and_bundle_components.py",
         "--incoming-dir",
         "${input:incomingComponentsDir}"
@@ -109,8 +146,10 @@
     {
       "label": "Fritzing: Bundle Incoming Components (dry-run)",
       "type": "shell",
-      "command": "python",
+      "command": "uv",
       "args": [
+        "run",
+        "python",
         "scripts/verify_and_bundle_components.py",
         "--incoming-dir",
         "${input:incomingComponentsDir}",
@@ -125,8 +164,10 @@
     {
       "label": "Fritzing: Bundle Incoming Components (apply)",
       "type": "shell",
-      "command": "python",
+      "command": "uv",
       "args": [
+        "run",
+        "python",
         "scripts/verify_and_bundle_components.py",
         "--incoming-dir",
         "${input:incomingComponentsDir}",
@@ -140,17 +181,27 @@
     {
       "label": "Fritzing: Automate Incoming (fix+verify+bundle)",
       "type": "shell",
-      "command": "python",
+      "command": "uv",
       "args": [
+        "run",
+        "python",
         "scripts/automate_incoming_parts.py",
         "--incoming-dir",
         "${input:incomingComponentsDir}",
-        "--fix-duplicate-moduleids",
+        "--fix-duplicate-module-ids",
         "--bundle",
         "--output-dir",
         "${input:bundleOutputDir}"
       ],
       "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Fritzing: Test Automate Incoming Parts",
+      "type": "shell",
+      "command": "uv",
+      "args": ["run", "--extra", "dev", "python", "-m", "pytest", "tests/test_automate_incoming_parts.py", "-q"],
+      "group": "test",
       "problemMatcher": []
     }
   ],
@@ -219,6 +270,12 @@
       "type": "promptString",
       "description": "Output folder for generated .fzpz bundles",
       "default": "dist/bundles"
+    },
+    {
+      "id": "m5HardwareOutputDir",
+      "type": "promptString",
+      "description": "Output folder for fetched M5 hardware files",
+      "default": "resources/m5_hardware"
     }
   ]
 }
